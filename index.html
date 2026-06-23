@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arena B1 - Lesen Modul</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Arena B1</h1>
+                <p class="subtitle">Lesen Modul - Prüfungsvorbereitung</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Test Selection Screen -->
+            <section id="testSelection" class="screen active">
+                <div class="selection-container">
+                    <h2>Wählen Sie einen Test</h2>
+                    <div class="test-grid">
+                        <button class="test-btn" onclick="loadTest(1)">Test 1</button>
+                        <button class="test-btn" onclick="loadTest(2)">Test 2</button>
+                        <button class="test-btn" onclick="loadTest(3)">Test 3</button>
+                        <button class="test-btn" onclick="loadTest(4)">Test 4</button>
+                        <button class="test-btn" onclick="loadTest(5)">Test 5</button>
+                        <button class="test-btn" onclick="loadTest(6)">Test 6</button>
+                        <button class="test-btn" onclick="loadTest(7)">Test 7</button>
+                        <button class="test-btn" onclick="loadTest(8)">Test 8</button>
+                        <button class="test-btn" onclick="loadTest(9)">Test 9</button>
+                        <button class="test-btn" onclick="loadTest(10)">Test 10</button>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="showStatistics()">📊 Statistik & Fortschritt</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Screen -->
+            <section id="quizScreen" class="screen">
+                <div class="quiz-header">
+                    <div class="quiz-info">
+                        <h2>Test <span id="testNumber"></span></h2>
+                        <p id="teileTitle" class="teile-title"></p>
+                    </div>
+                    <button class="back-btn" onclick="backToSelection()">← Zurück</button>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <div class="quiz-container">
+                    <div id="questionsContainer"></div>
+                    
+                    <div class="button-group">
+                        <button class="btn btn-secondary" onclick="previousTeil()" id="prevBtn">← Vorheriges Teil</button>
+                        <button class="btn btn-primary" onclick="nextTeil()" id="nextBtn">Nächstes Teil →</button>
+                    </div>
+
+                    <button class="btn btn-success" onclick="submitAnswers()" id="submitBtn" style="display: none;">Antworten prüfen</button>
+                </div>
+            </section>
+
+            <!-- Results Screen -->
+            <section id="resultsScreen" class="screen">
+                <div class="results-container">
+                    <div class="results-header">
+                        <h2>Ergebnisse - Test <span id="resultTestNumber"></span></h2>
+                        <button class="back-btn" onclick="backToSelection()">← Zurück</button>
+                    </div>
+
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <span id="scorePercentage" class="score-percent">0%</span>
+                            <p id="resultStatus">Erfolgreich</p>
+                        </div>
+                        <div class="score-details">
+                            <p>Richtig beantwortet: <strong id="correctCount">0</strong> / <span id="totalCount">0</span></p>
+                            <p>Fehlerhaft: <strong id="wrongCount">0</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="results-by-teil">
+                        <h3>Ergebnisse nach Teilen:</h3>
+                        <div id="resultsDetails"></div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="reviewAnswers()">Antworten überprüfen</button>
+                        <button class="btn btn-secondary" onclick="backToSelection()">Einen anderen Test wählen</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Review Screen -->
+            <section id="reviewScreen" class="screen">
+                <div class="review-header">
+                    <h2>Überprüfung der Antworten - Test <span id="reviewTestNumber"></span></h2>
+                    <button class="back-btn" onclick="backToResults()">← Zurück zu Ergebnissen</button>
+                </div>
+
+                <div class="review-container" id="reviewContainer"></div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="backToResults()">← Zurück zu Ergebnissen</button>
+                </div>
+            </section>
+
+            <!-- Statistics & History Screen -->
+            <section id="statisticsScreen" class="screen">
+                <div class="statistics-container">
+                    <div class="statistics-header">
+                        <h2>Ihre Statistik und Fortschritt</h2>
+                        <button class="back-btn" onclick="backToSelection()">← Zurück</button>
+                    </div>
+
+                    <div class="stats-overview">
+                        <div class="stat-card">
+                            <h3>Tests absolviert</h3>
+                            <p class="stat-number" id="testsCompletedCount">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Durchschnittliche Punktzahl</h3>
+                            <p class="stat-number" id="averageScore">0%</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Beste Punktzahl</h3>
+                            <p class="stat-number" id="bestScore">0%</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Tests bestanden</h3>
+                            <p class="stat-number" id="passedCount">0</p>
+                        </div>
+                    </div>
+
+                    <div class="progress-analysis">
+                        <h3>Fortschrittanalyse</h3>
+                        <div id="progressAnalysisContent"></div>
+                    </div>
+
+                    <div class="test-history">
+                        <h3>Test-Verlauf</h3>
+                        <div id="testHistoryContent"></div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-danger" onclick="resetAllResults()">Alle Tests zurücksetzen</button>
+                        <button class="btn btn-secondary" onclick="backToSelection()">← Zur Testauswahl</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Arena B1 Lesen Modul - Prüfungsvorbereitung</p>
+        </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
