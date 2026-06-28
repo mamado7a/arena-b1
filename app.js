@@ -46,6 +46,65 @@ function showStatistics() {
     showScreen('statisticsScreen');
 }
 
+function showPreparation() {
+    renderPreparationTests();
+    showScreen('preparationScreen');
+}
+
+function renderPreparationTests() {
+    const testList = document.getElementById('preparationTestList');
+    testList.innerHTML = '';
+
+    testData.forEach(test => {
+        const button = document.createElement('button');
+        button.className = 'preparation-test-btn';
+        button.textContent = `Test ${test.testNumber}`;
+        button.dataset.testNumber = test.testNumber;
+        button.onclick = () => renderPreparationForTest(test.testNumber);
+        testList.appendChild(button);
+    });
+
+    renderPreparationForTest(1);
+}
+
+function renderPreparationForTest(testNumber) {
+    const buttons = document.querySelectorAll('.preparation-test-btn');
+    buttons.forEach(button => {
+        button.classList.toggle('active', parseInt(button.dataset.testNumber, 10) === testNumber);
+    });
+
+    const test = testData[testNumber - 1];
+    document.getElementById('preparationActiveTest').textContent = `Test ${test.testNumber}`;
+
+    const content = document.getElementById('preparationContent');
+    content.innerHTML = '';
+
+    test.teile.forEach(teil => {
+        const teilCard = document.createElement('div');
+        teilCard.className = 'preparation-teil-card';
+
+        const title = document.createElement('h4');
+        title.textContent = teil.title;
+        teilCard.appendChild(title);
+
+        const questionList = document.createElement('div');
+        questionList.className = 'preparation-question-list';
+
+        teil.questions.forEach(question => {
+            const item = document.createElement('div');
+            item.className = 'preparation-question-item';
+            item.innerHTML = `
+                <div class="preparation-question-text"><strong>${question.id}.</strong> ${question.question}</div>
+                <div class="preparation-answer">Lösung: <span>${question.answer}</span></div>
+            `;
+            questionList.appendChild(item);
+        });
+
+        teilCard.appendChild(questionList);
+        content.appendChild(teilCard);
+    });
+}
+
 // ===== Render Questions =====
 function renderCurrentTeil() {
     const teil = currentTest.teile[currentTeilIndex];

@@ -36,6 +36,7 @@
                     </div>
                     <div class="button-group">
                         <button class="btn btn-primary" onclick="showStatistics()">📊 Statistik & Fortschritt</button>
+                        <button class="btn btn-secondary" onclick="showPreparation()">📘 Vorbereitung & Lösungen</button>
                     </div>
                 </div>
             </section>
@@ -108,6 +109,27 @@
 
                 <div class="button-group">
                     <button class="btn btn-secondary" onclick="backToResults()">← Zurück zu Ergebnissen</button>
+                </div>
+            </section>
+
+            <!-- Preparation Screen -->
+            <section id="preparationScreen" class="screen">
+                <div class="preparation-container">
+                    <div class="statistics-header">
+                        <h2>Vorbereitung & Lösungen</h2>
+                        <button class="back-btn" onclick="backToSelection()">← Zurück</button>
+                    </div>
+
+                    <div class="preparation-intro">
+                        <p>Hier findest du die korrekten Lösungen zu jedem Test – ideal zum Lernen, Wiederholen und Vorbereiten auf die Prüfung.</p>
+                    </div>
+
+                    <div class="preparation-grid" id="preparationTestList"></div>
+
+                    <div class="preparation-panel">
+                        <h3 id="preparationActiveTest">Test 1</h3>
+                        <div id="preparationContent"></div>
+                    </div>
                 </div>
             </section>
 
